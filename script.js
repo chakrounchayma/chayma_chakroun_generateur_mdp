@@ -47,6 +47,7 @@ function generatePassword() {
   }
 
   passwordInput.value = password;
+  updateStrength(password);
 }
 
 // ===== Copie dans le presse-papier =====
@@ -61,6 +62,30 @@ async function copyPassword() {
   } catch (error) {
     showFeedback("Erreur lors de la copie", true);
   }
+}
+// ===== Indicateur de force =====
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
+
+function updateStrength(password) {
+  let score = 0;
+  if (password.length >= 8 )score++;
+  if (password.length >= 12) score++;
+  if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  const levels = [
+    { text: "Très faible", color: "#d9534f", width: "20%" },
+    { text: "Faible", color: "#f0ad4e", width: "40%" },
+    { text: "Moyen", color: "#f7d154", width: "60%" },
+    { text: "Fort", color: "#5cb85c", width: "80%" },
+    { text: "Très fort", color: "#2e9e5b", width: "100%" }
+  ];
+  const level = levels[Math.max(score - 1, 0)];
+  strengthBar.style.width = level.width;
+  strengthBar.style.background = level.color;
+  strengthText.textContent = "Force : " + level.text;
 }
 
 // ===== Événements =====
